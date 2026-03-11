@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* Global Typography & Background */
+html, body, [class*="css"], .stApp {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    background-color: #0B0E14 !important; /* Deep dark premium background */
+    color: #E2E8F0 !important;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: #121826 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-testid="stSidebarNav"] span {
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+[data-testid="stSidebarNav"] span:hover {
+    color: #38BDF8;
+}
+
+/* Beautiful Title Gradients */
+h1, .stHeadingContainer h1 {
+    background: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    padding-bottom: 0.2em;
+}
+
+h2, h3 {
+    color: #F8FAFC !important;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    border-bottom: none;
+    margin-top: 1.5rem;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+h2::after, h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #38BDF8, transparent);
+    border-radius: 2px;
+}
+
+/* Glassmorphism Metric Cards */
+div[data-testid="metric-container"] {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+div[data-testid="metric-container"]:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+div[data-testid="metric-container"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.03), transparent);
+    transform: skewX(-20deg);
+    transition: all 0.5s ease;
+}
+
+div[data-testid="metric-container"]:hover::before {
+    left: 150%;
+}
+
+/* Metric Label & Value Typography */
+div[data-testid="metric-container"] label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Styled Streamlit Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background-color: transparent;
+}
+
+.stTabs [data-baseweb="tab"] {
+    height: auto;
+    padding: 10px 20px;
+    background-color: rgba(30, 41, 59, 0.5);
+    border-radius: 8px 8px 0 0;
+    color: #94A3B8;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: none;
+    transition: all 0.2s ease;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: rgba(56, 189, 248, 0.1);
+    color: #38BDF8 !important;
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.stTabs [data-baseweb="tab"]:hover:not([aria-selected="true"]) {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #F8FAFC;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    background: linear-gradient(135deg, #7DD3FC 0%, #3B82F6 100%);
+}
+
+.stButton > button:active {
+    transform: translateY(0);
+}
+
+/* Dataframe and Table Styling */
+[data-testid="stDataFrame"] {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Container spacing */
+.block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+    max-width: 1200px;
+}
